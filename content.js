@@ -47,8 +47,8 @@ As she celebrates 60 years, we honour a life of purpose, faith, strength and the
     { question: "Who is the better dancer?", answer: "We would find out on the 12th!" }
   ],
 
-  // Aso-ebi: paste the enquiry link between the quotes (e.g. a WhatsApp link).
-  asoEbiLink: "",
+  // Aso-ebi: type the WhatsApp number between the quotes, e.g. "080..."
+  asoEbiWhatsApp: "2349058522567",
 
   enquiries: [ { name: "Omolola Awotubo", phone: "0810 404 7380" },
                { name: "Taiwo Ogunleye",  phone: "0707 491 3596" } ],

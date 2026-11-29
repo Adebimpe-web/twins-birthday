@@ -49,8 +49,9 @@ input,select,textarea{width:100%;padding:13px 15px;border:1px solid #d8c8e8;bord
 .status{text-align:center;min-height:1.6em}
 .q{background:#fff;border-radius:16px;padding:22px;max-width:560px;margin:0 auto 16px}
 .q h3{font-size:1.4rem;margin-bottom:10px}
-.q button{display:block;width:100%;text-align:left;margin-top:8px;padding:11px 14px;border:1px solid #d8c8e8;border-radius:10px;background:#fff;font:300 1rem Jost,sans-serif;color:var(--ink);cursor:pointer}
-.q button.right{background:#dff3df;border-color:#4a9a4a}.q button.wrong{background:#fbe0e0;border-color:#c25555}
+.q .ask{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;cursor:pointer}
+.q .ask h3{margin:0}.plus{font-size:1.8rem;line-height:1;color:var(--burnt);min-width:20px}
+.answer{margin:8px 0 0 32px}
 .marquee{overflow-x:auto;margin-bottom:32px;scrollbar-width:none}
 .track{display:flex;width:max-content;margin:0 auto}
 .track.moving{animation:slide linear infinite}.marquee:hover .track,.marquee:active .track{animation-play-state:paused}
@@ -62,25 +63,29 @@ footer h3{color:#fff;font-size:1.8rem;margin-bottom:10px}footer a{color:#fff}
 .together{display:block;width:min(300px,80vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--lilac);margin:0 auto 40px}
 .count{display:flex;gap:10px;margin-top:22px}.count div{min-width:68px;padding:8px;border:1px solid #ffffff55;border-radius:12px}.count b{display:block;font-size:1.6rem;font-weight:500}.count span{font-size:.75rem}
 .answer{font-weight:500;color:var(--burnt)}
+.hero{justify-content:flex-start;padding-bottom:40px;min-height:0;background:var(--burnt)}
+.heroPic{width:min(100%,640px);display:block;margin-bottom:-30px;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.hero>*:not(img){position:relative}
 </style>
 </head>
 <body>
+<nav><a href="#celebrants">Celebrants</a><a href="#date">Save the date</a><a href="#photos">Photos</a><a href="#rsvp">RSVP</a><a href="#quiz">Quiz</a><a href="#wall">Love wall</a></nav>
 <header class="hero" id="top">
+  <img class="heroPic" id="twinsPic" alt="Taiwo and Kehinde together">
   <div class="tag" id="tag"></div>
   <h1 id="names"></h1>
   <p id="heroDate"></p>
   <div class="count" id="count"><div></div><div></div><div></div><div></div></div>
   <a class="btn" href="#rsvp">RSVP</a>
 </header>
-<nav><a href="#celebrants">Celebrants</a><a href="#date">Save the date</a><a href="#photos">Photos</a><a href="#rsvp">RSVP</a><a href="#quiz">Quiz</a><a href="#wall">Love wall</a></nav>
 
-<section id="celebrants"><div class="wrap"><h2>About the Celebrants</h2><img class="together" id="twinsPic" alt="Taiwo and Kehinde together"><div class="grid2" id="people"></div></div></section>
+<section id="celebrants"><div class="wrap"><h2>About the Celebrants</h2><div class="grid2" id="people"></div></div></section>
 
 <section id="date" class="alt"><div class="wrap"><h2>Save the Date</h2><div class="cards">
   <div class="card"><h3>When</h3><p id="when"></p></div>
   <div class="card"><h3>Where</h3><p id="where"></p><a class="link" id="map" target="_blank" rel="noopener">Open in Maps</a></div>
   <div class="card"><h3>Colours of the Day</h3><div id="colours"></div></div>
-</div><p class="center">Optional*<br>Aso-ebi is available for sale<span id="asoWrap" hidden><br><a class="link" id="aso" target="_blank" rel="noopener">Click this link for more enquiries</a></span></p></div></section>
+</div><div class="center"><p>Optional*<br>Aso-ebi is available for sale (₦20,000)</p><a class="btn" id="aso" target="_blank" rel="noopener" hidden>I'm interested</a></div></div></section>
 
 <section id="photos"><div class="wrap"><h2>Photo Wall</h2><div class="gallery" id="gallery"></div>
   <p class="center" id="noPhotos">Photos coming soon.</p>
@@ -90,10 +95,8 @@ footer h3{color:#fff;font-size:1.8rem;margin-bottom:10px}footer a{color:#fff}
 <section id="rsvp" class="alt"><h2>RSVP</h2>
 <form id="rsvpForm">
   <input name="name" placeholder="Your full name" required maxlength="80">
-  <input name="phone" type="tel" placeholder="Phone number" required maxlength="20">
-  <select name="attending" required><option value="">Will you attend?</option><option value="Yes">Yes, I will be there</option><option value="No">Sorry, I can't make it</option></select>
+  <input name="email" type="email" placeholder="Your email" required maxlength="100">
   <select name="comingFor" required><option value="">Who are you coming for?</option><option>Mrs Taiwo Oso</option><option>Mrs Kehinde Anifowose</option><option>Both</option></select>
-  <input name="guests" type="number" min="0" max="10" placeholder="Number of extra guests">
   <button class="btn">Send RSVP</button><p class="status" role="status"></p>
 </form></section>
 
@@ -131,9 +134,9 @@ SITE.twins.forEach((t, i) => {
   }
   $('people').append(card);
 });
-if (SITE.heroPhoto) $('top').style.backgroundImage = `linear-gradient(#3b153299,#3b1532cc),url("${SITE.heroPhoto}")`;
 $('twinsPic').src = SITE.twinsPhoto;
-if (SITE.asoEbiLink) { $('aso').href = SITE.asoEbiLink; $('asoWrap').hidden = false; }
+const wa = SITE.asoEbiWhatsApp.replace(/\D/g, '').replace(/^0/, '234');
+if (wa) { $('aso').href = `https://wa.me/${wa}?text=` + encodeURIComponent("Hello, I'm interested in the aso-ebi for the twins' birthday."); $('aso').hidden = false; }
 const eventDay = new Date('2026-12-12T00:00:00+01:00');
 function tick() {
   const left = eventDay - Date.now();
@@ -171,10 +174,10 @@ Promise.all(SITE.photos.map(src => new Promise(done => { const i = new Image(); 
 
 /* Quiz */
 SITE.quiz.forEach((q, n) => {
-  const box = el('div', '', 'q'), show = el('button', 'Show answer', 'link'), ans = el('p', q.answer, 'answer');
+  const box = el('div', '', 'q'), show = el('button', '', 'ask'), plus = el('span', '+', 'plus'), ans = el('p', q.answer, 'answer');
   ans.hidden = true;
-  show.onclick = () => { ans.hidden = !ans.hidden; show.textContent = ans.hidden ? 'Show answer' : 'Hide answer'; };
-  box.append(el('h3', `${n + 1}. ${q.question}`), show, ans); $('questions').append(box);
+  show.onclick = () => { ans.hidden = !ans.hidden; plus.textContent = ans.hidden ? '+' : '−'; show.setAttribute('aria-expanded', !ans.hidden); };
+  show.append(plus, el('h3', `${n + 1}. ${q.question}`)); box.append(show, ans); $('questions').append(box);
 });
 
 /* Love wall */
@@ -197,7 +200,7 @@ function wire(form, type, thanks, after) {
     if (!SITE.backendUrl) { status.textContent = 'This form is not connected yet, so nothing was sent.'; return; }
     const data = Object.fromEntries(new FormData(form)); button.disabled = true; status.textContent = 'Sending…';
     try {
-      const r = await fetch(SITE.backendUrl, { method: 'POST', body: JSON.stringify({ type, ...data, attending: data.comingFor ? `${data.attending} - for ${data.comingFor}` : data.attending }) });
+      const r = await fetch(SITE.backendUrl, { method: 'POST', body: JSON.stringify({ type, ...data }) });
       if (!(await r.json()).ok) throw 0;
       status.textContent = thanks; form.reset(); if (after) after(data);
     } catch { status.textContent = 'Sorry, that did not send. Please try again.'; }
