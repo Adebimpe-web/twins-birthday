@@ -36,7 +36,7 @@ As she celebrates 60 years, we honour a life of purpose, faith, strength and the
              { name: "Burnt Purple", code: "#4A1850" } ],
 
   // Photo wall: add or remove file names. The first 6 show; the rest open with a button.
-  photos: [ "photo1.jpg", "1003405573.jpg", "1003405574.jpg", "photo3.jpg", "photo4.jpg", "1003405575.jpg", "photo5.jpg", "1003405576.jpg" "photo6.jpg", "photo7.jpg", "1003405577.jpg", "photo8.jpg", "1003405578.jpg", "1003405579.jpg", "photo9.jpg", "photo10.jpg", "photo11.jpg", "IMG-20260328-WA0068.jpg", "photo12.jpg", "photo13.jpg", "photo14.jpg" ],
+  photos: [ "photo1.jpg", "1003405573.jpg", "1003405574.jpg", "photo3.jpg", "photo4.jpg", "1003405575.jpg", "photo5.jpg", "1003405576.jpg", "photo6.jpg", "photo7.jpg", "1003405577.jpg", "photo8.jpg", "1003405578.jpg", "1003405579.jpg", "photo9.jpg", "photo10.jpg", "photo11.jpg", "IMG-20260328-WA0068.jpg", "photo12.jpg", "photo13.jpg", "photo14.jpg" ],
 
   // Quiz: the answer stays hidden until a guest taps "Show answer".
   quiz: [
